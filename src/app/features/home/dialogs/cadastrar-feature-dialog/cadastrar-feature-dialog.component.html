@@ -1,0 +1,174 @@
+<form [formGroup]="createFeatureForm" (ngSubmit)="onSubmit()">
+  <div
+    fxLayout="row"
+    fxLayoutAlign="space-between center"
+    class="styled-mat-dialog-header">
+    <div fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="0.75rem">
+      <mat-icon class="icon">info</mat-icon>
+      <span class="styled-mat-dialog-title">Cadastro de funcionalidade</span>
+    </div>
+
+    <button
+      mat-icon-button
+      mat-dialog-close
+      tabindex="-1"
+      class="styled-mat-dialog-close">
+      <mat-icon class="icon">close</mat-icon>
+    </button>
+  </div>
+  <mat-dialog-content
+    fxLayout="column"
+    fxLayoutGap="1.5rem"
+    class="styled-mat-dialog-content">
+    <span class="bold">Situação: Inativa</span>
+
+    <div fxLayout="column" fxLayoutGap="1.5rem">
+      <span class="bold">Datas:</span>
+
+      <div
+        fxLayout="row"
+        fxLayoutAlign="space-between start"
+        fxLayoutGap="2.5rem grid"
+        class="form-field-container">
+        <div fxLayout="column" fxLayoutGap="0.5rem" fxFlex>
+          <span>Data de Cadastro</span>
+          <span class="bold">{{ currentDate }}</span>
+        </div>
+
+        <mat-form-field fxFlex="33" appearance="outline">
+          <mat-label>Data de ativação</mat-label>
+          <input
+            matInput
+            [matDatepicker]="ativacao"
+            formControlName="dataInicioFeature"
+            (dateChange)="onDateChange()"
+            readonly />
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="ativacao"></mat-datepicker-toggle>
+          <mat-datepicker #ativacao></mat-datepicker>
+          <mat-error
+            *ngIf="
+              createFeatureForm.get('dataInicioFeature')?.hasError('required')
+            ">
+            Data de ativação é obrigatória
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field fxFlex="33" appearance="outline">
+          <mat-label>Data fim</mat-label>
+          <input
+            matInput
+            [matDatepicker]="fim"
+            formControlName="dataFimFeature"
+            (dateChange)="onDateChange()"
+            readonly />
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="fim"></mat-datepicker-toggle>
+          <mat-datepicker #fim></mat-datepicker>
+          <mat-error
+            *ngIf="
+              createFeatureForm.get('dataFimFeature')?.hasError('required')
+            ">
+            Data fim é obrigatória
+          </mat-error>
+          <mat-error *ngIf="createFeatureForm.hasError('dateRange')">
+            Data fim deve ser posterior à data de ativação
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <mat-error *ngIf="createFeatureForm?.hasError('dateRange')">
+        Data de ativação deve ser anterior à data fim
+      </mat-error>
+    </div>
+
+    <mat-divider />
+
+    <div fxLayout="column" fxLayoutGap="1.5rem">
+      <span class="bold">Informações:</span>
+
+      <div
+        fxLayout="row"
+        fxLayoutAlign="space-between start"
+        fxLayoutGap="2.5rem grid"
+        class="information-container">
+
+        <mat-form-field fxFlex="50" appearance="outline">
+          <mat-label>Aplicação</mat-label>
+          <mat-select formControlName="idContexto">
+            <mat-option *ngFor="let contexto of contextoList" [value]="contexto.id">{{
+              contexto.nomeContexto
+            }}</mat-option>
+          </mat-select>
+          <mat-error
+            *ngIf="createFeatureForm.get('nomeContexto')?.hasError('required')">
+            Selecione a aplicação</mat-error
+          >
+        </mat-form-field>
+
+        <mat-form-field fxFlex="50" appearance="outline">
+          <mat-label>Nome da Feature</mat-label>
+          <input
+            matInput
+            placeholder="NOVO_DAE"
+            formControlName="nomeFeature" />
+          <mat-error
+            *ngIf="createFeatureForm.get('nomeFeature')?.hasError('required')">
+            Nome da feature é obrigatório</mat-error
+          >
+          <mat-error
+            *ngIf="createFeatureForm.get('nomeFeature')?.hasError('pattern')">
+            Apenas letras maiúsculas e underline permitidos</mat-error
+          >
+          <mat-error
+            *ngIf="createFeatureForm.get('nomeFeature')?.hasError('maxlength')">
+            Nome da feature deve ter no máximo 70 caracteres
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        fxLayout="row"
+        fxLayoutAlign="space-between start"
+        fxLayoutGap="2.5rem grid"
+        class="form-field-container">
+        <mat-form-field fxFlex="33" appearance="outline">
+          <mat-label>Descrição da Feature</mat-label>
+          <input
+            matInput
+            placeholder="Descrição"
+            formControlName="descricaoFeature" />
+          <mat-error
+            *ngIf="
+              createFeatureForm.get('descricaoFeature')?.hasError('required')
+            ">
+            Descrição da feature é obrigatória</mat-error
+          >
+          <mat-error
+            *ngIf="
+              createFeatureForm.get('descricaoFeature')?.hasError('maxlength')
+            ">
+            Descrição da feature deve ter no máximo 100 caracteres
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="start" class="styled-mat-dialog-actions">
+    <div fxLayout fxLayoutGap="1rem">
+      <div>
+        <button mat-flat-button mat-dialog-close class="styled-button-cancelar">
+          <mat-icon class="icon">arrow_back</mat-icon>
+          Voltar
+        </button>
+      </div>
+      <div>
+        <button mat-flat-button class="styled-button-salvar" type="submit">
+          <mat-icon class="icon">save</mat-icon>
+          Salvar
+        </button>
+      </div>
+    </div>
+  </mat-dialog-actions>
+</form>

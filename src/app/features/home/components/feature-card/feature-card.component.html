@@ -1,0 +1,200 @@
+<mat-accordion>
+  <mat-expansion-panel
+    (opened)="panelOpenState = true"
+    (closed)="panelOpenState = false"
+    class="mat-elevation-z0 styled-mat-expansion-panel">
+    <mat-expansion-panel-header
+      [ngClass]="{
+        'not-active': !isActive(),
+        active: isActive(),
+        'open-bg': isActive() && panelOpenState
+      }"
+      class="styled-mat-expansion-panel-header">
+      <mat-panel-title fxFlexAlign="center">
+        {{ isActive() ? 'Ativa' : 'Inativa' }}
+        <mat-icon class="icon">{{ isActive() ? 'check' : 'close' }}</mat-icon>
+      </mat-panel-title>
+      <mat-panel-title
+        fxFlex
+        class="panel-header-title-feature"
+        matTooltip="Nome da feature">
+        {{ featureData.nomeFeature }}
+      </mat-panel-title>
+      <mat-panel-description
+        fxFlex
+        class="panel-header-description"
+        matTooltip="Data de início da feature">
+        {{ featureData.dataInicioFeature | date: 'dd/MM/yyyy' }}
+      </mat-panel-description>
+
+      <mat-panel-description
+        fxFlex
+        class="panel-header-description"
+        matTooltip="Descrição da feature">
+        {{ featureData.descricaoFeature }}
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+
+    <form [formGroup]="featureForm">
+      <div fxLayout="column" fxLayoutGap="1.5rem">
+        <div fxLayout="row" fxLayoutAlign="start center">
+          <span class="subtitle"
+            >Situação: {{ isActive() ? 'Ativa' : 'Inativa' }}</span
+          >
+          <mat-slide-toggle
+            hideIcon
+            color="#005FAD"
+            style="margin: 10px"
+            (change)="handleToggleStatus()"
+            [checked]="statusChecked === 1"
+            formControlName="status" />
+        </div>
+
+        <div fxLayout="column" fxLayoutGap="1rem">
+          <span class="subtitle">Datas:</span>
+
+          <div
+            fxLayout="row"
+            fxLayoutAlign="space-between start"
+            fxLayoutGap="2.5rem grid"
+            class="form-field-container">
+            <div
+              fxLayout="column"
+              fxLayoutAlign="space-between space-between"
+              fxLayoutGap="0.5rem"
+              fxFlex="33">
+              <span>Data de cadastro</span>
+              <span style="font-weight: 700">{{
+                featureData.dataRegistro | date: 'dd/MM/yyyy'
+              }}</span>
+            </div>
+
+            <mat-form-field fxFlex="33" appearance="outline">
+              <mat-label>Data de ativação</mat-label>
+              <input
+                matInput
+                [matDatepicker]="ativacao"
+                formControlName="dataInicioFeature"
+                readonly />
+              <mat-datepicker-toggle
+                matIconSuffix
+                [for]="ativacao"></mat-datepicker-toggle>
+              <mat-datepicker #ativacao></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field fxFlex="33" appearance="outline">
+              <mat-label>Data fim</mat-label>
+              <input
+                matInput
+                [matDatepicker]="fim"
+                formControlName="dataFimFeature"
+                readonly />
+              <mat-datepicker-toggle
+                matIconSuffix
+                [for]="fim"></mat-datepicker-toggle>
+              <mat-datepicker #fim></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <div fxLayout="column" fxLayoutGap="1rem">
+          <span class="subtitle">Informações:</span>
+
+          <div
+            fxLayout="row"
+            fxLayoutAlign="space-between start"
+            fxLayoutGap="2.5rem grid"
+            class="information-container">
+            <mat-form-field fxFlex="33" appearance="outline">
+              <mat-label>Produto</mat-label>
+              <input
+                matInput
+                placeholder="ARRECADAÇÃO"
+                formControlName="nomeProduto" />
+            </mat-form-field>
+
+            <mat-form-field fxFlex="33" appearance="outline">
+              <mat-label>Aplicação</mat-label>
+              <input
+                matInput
+                placeholder="DAE"
+                formControlName="nomeContexto" />
+            </mat-form-field>
+
+            <mat-form-field fxFlex="33" appearance="outline">
+              <mat-label>Nome da Feature</mat-label>
+              <input
+                matInput
+                placeholder="NOVO_DAE"
+                formControlName="nomeFeature" />
+              <mat-error
+                *ngIf="featureForm.get('nomeFeature')?.hasError('required')">
+                Nome da feature é obrigatório</mat-error
+              >
+              <mat-error
+                *ngIf="featureForm.get('nomeFeature')?.hasError('pattern')">
+                Apenas letras maiúsculas e underline permitidos</mat-error
+              >
+              <mat-error
+                *ngIf="featureForm.get('nomeFeature')?.hasError('maxlength')">
+                Nome da feature deve ter no máximo 70 caracteres
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div
+            fxLayout="row"
+            fxLayoutAlign="space-between start"
+            fxLayoutGap="2.5rem grid">
+            <mat-form-field fxFlex="33" appearance="outline">
+              <mat-label>Descrição da Feature</mat-label>
+              <input
+                matInput
+                placeholder="Descrição"
+                formControlName="descricaoFeature" />
+              <mat-error
+                *ngIf="
+                  featureForm.get('descricaoFeature')?.hasError('required')
+                ">
+                Descrição da feature é obrigatório</mat-error
+              >
+              <mat-error
+                *ngIf="
+                  featureForm.get('descricaoFeature')?.hasError('maxlength')
+                ">
+                Descrição da feature deve ter no máximo 100 caracteres
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="1.5rem">
+      <div>
+        <button type="submit" mat-flat-button class="styled-button-salvar" (click)="onSubmit()">
+          <mat-icon
+            fxLayout="row"
+            fxLayoutAlign="center center"
+            matSuffix
+            class="icon"
+            >save</mat-icon
+          >
+          Salvar
+        </button>
+      </div>
+
+      <div>
+        <button
+          type="submit"
+          mat-stroked-button
+          class="styled-button-excluir"
+          (click)="openDeleteDialog()">
+          Excluir funcionalidade
+        </button>
+      </div>
+    </div>
+  </mat-expansion-panel>
+</mat-accordion>

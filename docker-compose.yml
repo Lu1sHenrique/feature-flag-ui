@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  feature-flag-intranet-ui:
+    container_name: feature-flag-intranet-ui
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        profile: local
+    ports:
+      - 4200:8080

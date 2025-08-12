@@ -1,0 +1,83 @@
+@import '../../../../shared/styles/styles.scss';
+
+.styled-mat-dialog-header {
+  background-color: #b7efc7;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 2.5rem;
+
+  mat-icon:first-child {
+    height: 2.375rem;
+    width: 2.375rem;
+    font-size: 2.375rem;
+  }
+
+  .styled-mat-dialog-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 115%;
+    color: #1e2224;
+  }
+
+  .styled-mat-dialog-close {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #fefefd;
+    padding: 0.5rem;
+  }
+}
+
+.styled-mat-dialog-content {
+  padding: 2.5rem;
+  color: #1e2224;
+
+  .bold {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+  }
+
+  .content-text {
+    color: #585858;
+    font-weight: 600;
+    line-height: 125%;
+    font-size: 1.125rem;
+  }
+}
+
+.styled-mat-dialog-actions {
+  padding: 2.5rem;
+
+  button {
+    mat-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  .styled-button-salvar {
+    @include styled-button;
+    color: #fefefd;
+    border: 1px solid #005faf;
+    background: #005faf;
+    height: 3.5rem;
+  }
+
+  .styled-button-cancelar {
+    @include styled-button;
+    color: #005faf;
+    border: 1px solid #005faf;
+    height: 3.5rem;
+  }
+}
+
+.information-container {
+  > * {
+    padding-bottom: 1.5rem !important;
+  }
+}
+
+.form-field-container {
+  > * {
+    padding-bottom: 0 !important;
+  }
+}

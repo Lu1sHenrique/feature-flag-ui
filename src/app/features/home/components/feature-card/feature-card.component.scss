@@ -1,0 +1,105 @@
+@import '../../../../shared/styles/styles.scss';
+
+@mixin status-feature {
+  border-radius: 1.25rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  flex-grow: 0;
+  margin-right: 2rem;
+  min-width: 80px;
+  max-width: 100%;
+}
+
+.styled-mat-expansion-panel {
+  border: 1px solid #e0e0e0;
+
+  .styled-mat-expansion-panel-header {
+    padding: 1rem;
+    height: inherit;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+
+    &.not-active {
+      background-color: #fadcde !important;
+
+      mat-panel-title:first-of-type {
+        @include status-feature;
+
+        background-color: #da1e28;
+        color: #fefefd;
+      }
+    }
+
+    &.active {
+      mat-panel-title:first-of-type {
+        @include status-feature;
+
+        background-color: #b7efc7;
+        color: #585858;
+      }
+    }
+
+    &.open-bg {
+      background-color: #eef7ff !important;
+    }
+  }
+
+  .subtitle {
+    font-weight: 600;
+    font-size: 1.25rem;
+  }
+
+  .information-container {
+    > * {
+      padding-bottom: 1.5rem !important;
+    }
+  }
+
+  .form-field-container {
+    > * {
+      padding-bottom: 0 !important;
+    }
+  }
+}
+
+.styled-button-salvar {
+  @include styled-button;
+  color: #fefefd;
+  border: 1px solid var(--button-border-color-primary-default, #005faf);
+  background: var(--button-color-background-primary-default, #005faf);
+  height: 3rem;
+}
+
+.styled-button-excluir {
+  @include styled-button;
+  color: #da1e28;
+  border: 1px solid #da1e28;
+  height: 3rem;
+}
+
+.styled-button-excluir:hover {
+  background-color: #da1e28;
+  color: #fefefd;
+}
+
+.panel-header-title-feature {
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 24px;
+}
+
+.panel-header-description {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #585858;
+  justify-content: center;
+}
+
+mat-error {
+  font-size: 0.875rem;
+}

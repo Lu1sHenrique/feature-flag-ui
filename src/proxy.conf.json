@@ -1,0 +1,21 @@
+{
+  "/api-gateway": {
+    "pathRewrite": {
+      "^/api-gateway": ""
+    },
+    "changeOrigin": true,
+    "secure": false,
+    "logLevel": "debug",
+    "target": "http://api-gateway-intranet.apps-dev.sefa.pa.gov.br"
+  },
+  "/esefa": {
+    "changeOrigin": true,
+    "secure": false,
+    "target": "http://localhost:7001"
+  },
+  "/sefa-ui": {
+    "changeOrigin": true,
+    "secure": false,
+    "target": "http://localhost:7001"
+  }
+}

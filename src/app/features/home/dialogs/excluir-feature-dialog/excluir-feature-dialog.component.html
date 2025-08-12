@@ -1,0 +1,99 @@
+<div
+  fxLayout="row"
+  fxLayoutAlign="space-between center"
+  class="styled-mat-dialog-header">
+  <div fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="0.75rem">
+    <mat-icon class="icon">info</mat-icon>
+    <span class="styled-mat-dialog-title">Confirmar exclusão</span>
+  </div>
+
+  <button
+    mat-icon-button
+    mat-dialog-close
+    tabindex="-1"
+    class="styled-mat-dialog-close">
+    <mat-icon class="icon">close</mat-icon>
+  </button>
+</div>
+<mat-dialog-content
+  fxLayout="column"
+  fxLayoutGap="1.5rem"
+  class="styled-mat-dialog-content">
+  <span class="bold"
+    >Ao excluir essa funcionalidade você perderá as seguintes informações:</span
+  >
+
+  <p>
+    <span class="bold">Situação: </span
+    >{{ data.status === 1 ? 'Ativa' : 'Inativa' }}
+  </p>
+
+  <div fxLayout="column" fxLayoutGap="1.5rem">
+    <span class="bold">Datas:</span>
+
+    <div fxLayout fxLayoutAlign="space-between center">
+      <div fxLayout="column" fxLayoutGap="0.5rem" fxFlex>
+        <span>Data de Cadastro</span>
+        <span class="bold">{{ data.dataRegistro | date: 'dd/MM/yyyy' }}</span>
+      </div>
+
+      <div fxLayout="column" fxLayoutGap="0.5rem" fxFlex>
+        <span>Data de ativação</span>
+        <span class="bold">{{
+          data.dataInicioFeature | date: 'dd/MM/yyyy'
+        }}</span>
+      </div>
+
+      <div fxLayout="column" fxLayoutGap="0.5rem" fxFlex>
+        <span>Data fim</span>
+        <span class="bold">{{ data.dataFimFeature | date: 'dd/MM/yyyy' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <mat-divider />
+
+  <div fxLayout="column" fxLayoutGap="1.5rem">
+    <span class="bold">Informações:</span>
+
+    <div fxLayout fxLayoutAlign="space-between center">
+      <div fxLayout="column" fxLayoutGap="0.5rem" fxFlex>
+        <span>Nome da Funcionalidade</span>
+        <span class="bold">{{ data.nomeFeature }}</span>
+      </div>
+
+      <div fxLayout="column" fxLayoutGap="0.5rem" fxFlex>
+        <span>Aplicação</span>
+        <span class="bold">{{ data.contexto.nomeContexto }}</span>
+      </div>
+
+      <div fxLayout="column" fxLayoutGap="0.5rem" fxFlex>
+        <span>Produto</span>
+        <span class="bold">{{ data.contexto.produto.nomeProduto }}</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="content-text"
+    >Essa é uma ação irreversível deseja concluir a exclusão?</span
+  >
+</mat-dialog-content>
+<mat-dialog-actions align="start" class="styled-mat-dialog-actions">
+  <div fxLayout fxLayoutGap="1rem">
+    <div>
+      <button mat-flat-button mat-dialog-close class="styled-button-cancelar">
+        <mat-icon class="icon">close</mat-icon>
+        Cancelar
+      </button>
+    </div>
+    <div>
+      <button
+        mat-flat-button
+        class="styled-button-salvar"
+        (click)="confirmarExclusao()">
+        <mat-icon class="icon">check</mat-icon>
+        Confirmar exclusão
+      </button>
+    </div>
+  </div>
+</mat-dialog-actions>

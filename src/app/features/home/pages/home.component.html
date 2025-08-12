@@ -1,0 +1,40 @@
+<div class="container">
+  <div fxLayout="row" fxLayoutAlign="space-between center">
+    <h1 class="title">Lista de Funcionalidades</h1>
+
+    <form fxLayout="row" fxFlex fxLayoutAlign="end" fxLayoutGap="1rem">
+      <mat-form-field appearance="outline" fxFlex="35">
+        <mat-label>Buscar funcionalidade</mat-label>
+        <input matInput [formControl]="searchControl" type="text" />
+        <mat-icon matSuffix class="icon">search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" fxFlex="20">
+        <mat-label>Produto</mat-label>
+        <mat-select [formControl]="toppings" multiple>
+          <mat-option *ngFor="let produto of produtosList" [value]="produto">{{
+            produto.nomeProduto
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button
+        *ngIf="isTemPermissao"
+        type="submit"
+        mat-flat-button
+        class="styled-button-search"
+        (click)="openCreateFeatureDialog()">
+        Cadastrar nova funcionalidade
+      </button>
+    </form>
+  </div>
+
+  <div class="separator" style="margin-top: 40px; margin-bottom: 40px"></div>
+
+  <div fxLayout="column" fxLayoutGap="1rem">
+    <app-feature-card
+      *ngFor="let feature of filteredFeatures"
+      [featureData]="feature"
+      (refreshFeatures)="handleRefreshFeatures()"/>
+  </div>
+</div>
